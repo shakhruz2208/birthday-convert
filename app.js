@@ -3,6 +3,8 @@ let cache=null;const flake=document.createElement('canvas');flake.width=flake.he
 let W,H,mode='snow',start=0,P=[];
 function size(){const d=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}size();onresize=size;
 const show=id=>{document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));document.body.dataset.section=id;const order=['i','e','l','g','p','v','w','f','r'],step=order.indexOf(id);document.querySelectorAll('#journey i').forEach((dot,i)=>dot.classList.toggle('on',i===Math.max(step,0)));const cue=$('scrollCue');if(cue)cue.classList.toggle('off',id!=='p')};
+const mobileScrollCue=$('scrollCue')?.querySelector('span');
+if(mobileScrollCue&&matchMedia('(pointer:coarse),(max-width:600px)').matches)mobileScrollCue.textContent='Pastga suring';
 const snow=Array.from({length:150},()=>[R(),R(),R()*4+2]);
 let introTimer=0, countdownTimer=0;
 function startCountdown(){
